@@ -1,0 +1,386 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0b0f1a;
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 15, 30, 0.95);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logoIcon {
+  font-size: 28px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  color: white;
+}
+
+.logo span {
+  color: #ff4d4d;
+}
+
+nav a {
+  color: white;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  color: #ff4d4d;
+}
+
+/* BUTTONS */
+.btnPrimary {
+  background: linear-gradient(135deg, #ff4d4d, #ff0066);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btnPrimary:hover {
+  transform: scale(1.05);
+}
+
+.btnSecondary {
+  background: transparent;
+  border: 2px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btnSecondary:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+.fullBtn {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  height: 95vh;
+  background: url("https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+  margin-top: 70px;
+}
+
+.heroOverlay {
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.heroContent {
+  max-width: 900px;
+  text-align: center;
+}
+
+.heroContent h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.heroContent p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.searchBox {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.searchBox input,
+.searchBox select {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  width: 220px;
+}
+
+.heroStats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.statBox {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 15px;
+  border-radius: 15px;
+  width: 170px;
+}
+
+.statBox h3 {
+  color: #ff4d4d;
+  font-size: 28px;
+}
+
+/* SECTIONS */
+.sectionTitle {
+  font-size: 32px;
+  text-align: center;
+  margin-top: 70px;
+}
+
+.sectionSubtitle {
+  text-align: center;
+  margin-top: 10px;
+  opacity: 0.85;
+  padding: 0 20px;
+}
+
+/* GRID */
+.houseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+  padding: 40px;
+}
+
+.houseCard {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+}
+
+.houseCard:hover {
+  transform: translateY(-8px);
+}
+
+.houseCard img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.houseInfo {
+  padding: 15px;
+}
+
+.houseInfo h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.houseInfo p {
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #00ff88;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 25px;
+  flex-wrap: wrap;
+}
+
+.filters select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  width: 200px;
+}
+
+/* POST HOUSE */
+.postContainer {
+  display: flex;
+  gap: 20px;
+  padding: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.paymentCard,
+.formCard {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 25px;
+  border-radius: 18px;
+  width: 420px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.paymentCard h3,
+.formCard h3 {
+  margin-bottom: 15px;
+}
+
+.mpesaBox {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.note {
+  opacity: 0.85;
+  font-size: 14px;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+form textarea {
+  height: 100px;
+  resize: none;
+}
+
+/* ABOUT */
+.aboutBoxes {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.aboutBox {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  border-radius: 18px;
+  width: 280px;
+  text-align: center;
+}
+
+.aboutBox h3 {
+  color: #ff4d4d;
+  margin-bottom: 10px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modalContent {
+  background: #111827;
+  max-width: 550px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  position: relative;
+}
+
+.modalContent img {
+  width: 100%;
+  border-radius: 15px;
+  height: 240px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.modalBtns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.closeBtn {
+  position: absolute;
+  right: 18px;
+  top: 10px;
+  cursor: pointer;
+  font-size: 22px;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+  nav {
+    display: none;
+  }
+  .heroContent h1 {
+    font-size: 32px;
+  }
+}

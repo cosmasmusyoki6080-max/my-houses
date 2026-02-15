@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyumbaHub Kenya | Find Rentals Fast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logoIcon">🏠</span>
+      <h2>NyumbaHub <span>Kenya</span></h2>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#listings">Listings</a>
+      <a href="#post">Post House</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="btnPrimary" onclick="scrollToSection('post')">Post House</button>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="heroOverlay">
+      <div class="heroContent">
+        <h1>Find Your Next Rental Home in Kenya 🇰🇪</h1>
+        <p>Browse verified houses, bedsitters, apartments & hostels. Contact landlords directly.</p>
+
+        <div class="searchBox">
+          <input type="text" id="searchLocation" placeholder="Search location (e.g. Nairobi, Thika, Murang'a)" />
+          
+          <select id="searchType">
+            <option value="">House Type</option>
+            <option value="Bedsitter">Bedsitter</option>
+            <option value="1 Bedroom">1 Bedroom</option>
+            <option value="2 Bedroom">2 Bedroom</option>
+            <option value="3 Bedroom">3 Bedroom</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Shop">Shop</option>
+          </select>
+
+          <select id="searchPrice">
+            <option value="">Max Price</option>
+            <option value="5000">Ksh 5,000</option>
+            <option value="8000">Ksh 8,000</option>
+            <option value="12000">Ksh 12,000</option>
+            <option value="20000">Ksh 20,000</option>
+            <option value="30000">Ksh 30,000</option>
+            <option value="50000">Ksh 50,000</option>
+          </select>
+
+          <button class="btnPrimary" onclick="applyFilters()">Search</button>
+        </div>
+
+        <div class="heroStats">
+          <div class="statBox">
+            <h3>20+</h3>
+            <p>Available Rentals</p>
+          </div>
+          <div class="statBox">
+            <h3>Fast</h3>
+            <p>WhatsApp Contact</p>
+          </div>
+          <div class="statBox">
+            <h3>Safe</h3>
+            <p>Verified Listings</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURED -->
+  <section class="featured">
+    <h2 class="sectionTitle">🔥 Featured Rentals</h2>
+    <p class="sectionSubtitle">Top homes that landlords promoted for quick renting.</p>
+
+    <div class="houseGrid" id="featuredGrid"></div>
+  </section>
+
+
+  <!-- LISTINGS -->
+  <section class="listings" id="listings">
+    <h2 class="sectionTitle">🏘️ All Available Houses</h2>
+    <p class="sectionSubtitle">Browse rentals and contact landlord directly.</p>
+
+    <div class="filters">
+      <select id="filterLocation" onchange="applyFilters()">
+        <option value="">All Locations</option>
+        <option value="Nairobi">Nairobi</option>
+        <option value="Thika">Thika</option>
+        <option value="Murang'a">Murang'a</option>
+        <option value="Machakos">Machakos</option>
+        <option value="Mombasa">Mombasa</option>
+        <option value="Kiambu">Kiambu</option>
+        <option value="Ruiru">Ruiru</option>
+      </select>
+
+      <select id="filterType" onchange="applyFilters()">
+        <option value="">All Types</option>
+        <option value="Bedsitter">Bedsitter</option>
+        <option value="1 Bedroom">1 Bedroom</option>
+        <option value="2 Bedroom">2 Bedroom</option>
+        <option value="3 Bedroom">3 Bedroom</option>
+        <option value="Hostel">Hostel</option>
+        <option value="Shop">Shop</option>
+      </select>
+
+      <select id="filterMaxPrice" onchange="applyFilters()">
+        <option value="">Any Price</option>
+        <option value="5000">Below Ksh 5,000</option>
+        <option value="8000">Below Ksh 8,000</option>
+        <option value="12000">Below Ksh 12,000</option>
+        <option value="20000">Below Ksh 20,000</option>
+        <option value="30000">Below Ksh 30,000</option>
+        <option value="50000">Below Ksh 50,000</option>
+      </select>
+
+      <button class="btnSecondary" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="houseGrid" id="housesGrid"></div>
+  </section>
+
+
+  <!-- POST HOUSE -->
+  <section class="postHouse" id="post">
+    <h2 class="sectionTitle">📌 Post a House Listing</h2>
+    <p class="sectionSubtitle">Landlords must pay before listing goes live.</p>
+
+    <div class="postContainer">
+
+      <div class="paymentCard">
+        <h3>💳 Pay to Post Listing</h3>
+        <p>To post a house on NyumbaHub, pay via M-Pesa Paybill:</p>
+
+        <div class="mpesaBox">
+          <p><b>Paybill:</b> 202020</p>
+          <p><b>Account:</b> 0794220463</p>
+          <p><b>Normal Listing:</b> Ksh 100</p>
+          <p><b>Featured Listing:</b> Ksh 300</p>
+        </div>
+
+        <p class="note">After paying, copy your <b>M-Pesa Transaction Code</b> and paste below.</p>
+      </div>
+
+      <div class="formCard">
+        <h3>🏠 House Details Form</h3>
+
+        <form id="houseForm">
+          <input type="text" id="title" placeholder="House Title (e.g. Modern Bedsitter in Thika)" required />
+          <input type="text" id="location" placeholder="Location (e.g. Thika)" required />
+          <input type="number" id="price" placeholder="Price per Month (Ksh)" required />
+
+          <select id="type" required>
+            <option value="">Select Type</option>
+            <option value="Bedsitter">Bedsitter</option>
+            <option value="1 Bedroom">1 Bedroom</option>
+            <option value="2 Bedroom">2 Bedroom</option>
+            <option value="3 Bedroom">3 Bedroom</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Shop">Shop</option>
+          </select>
+
+          <input type="text" id="image" placeholder="Image URL (Paste online photo link)" required />
+          <input type="text" id="phone" placeholder="Landlord Phone Number (e.g. 07XXXXXXXX)" required />
+          <textarea id="description" placeholder="Short description about the house..." required></textarea>
+
+          <select id="featured">
+            <option value="false">Normal Listing (Ksh 100)</option>
+            <option value="true">Featured Listing (Ksh 300)</option>
+          </select>
+
+          <input type="text" id="mpesaCode" placeholder="Enter M-Pesa Transaction Code (e.g. QWE12RT34)" required />
+
+          <button class="btnPrimary fullBtn" type="submit">Submit & Post House</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <h2 class="sectionTitle">ℹ️ About NyumbaHub</h2>
+    <p class="sectionSubtitle">
+      NyumbaHub Kenya helps tenants find affordable houses quickly by connecting them directly to landlords.
+      We also help landlords market houses easily.
+    </p>
+
+    <div class="aboutBoxes">
+      <div class="aboutBox">
+        <h3>📞 Direct Contact</h3>
+        <p>Call or WhatsApp landlords directly without agents.</p>
+      </div>
+
+      <div class="aboutBox">
+        <h3>📍 Local Rentals</h3>
+        <p>Search rentals near you from major towns in Kenya.</p>
+      </div>
+
+      <div class="aboutBox">
+        <h3>💳 Safe Payments</h3>
+        <p>Landlords pay before posting, reducing spam listings.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 NyumbaHub Kenya | Built by Cosmas 🔥</p>
+    <p>Contact: <b>nyumbahub@gmail.com</b> | WhatsApp: <b>+254794220463</b></p>
+  </footer>
+
+
+  <!-- MODAL -->
+  <div class="modal" id="houseModal">
+    <div class="modalContent">
+      <span class="closeBtn" onclick="closeModal()">✖</span>
+
+      <img id="modalImage" src="" alt="House Image" />
+
+      <h2 id="modalTitle"></h2>
+      <p id="modalLocation"></p>
+      <h3 id="modalPrice"></h3>
+      <p id="modalType"></p>
+      <p id="modalDesc"></p>
+
+      <div class="modalBtns">
+        <a id="callBtn" class="btnPrimary" href="#" target="_blank">📞 Call Landlord</a>
+        <a id="whatsappBtn" class="btnSecondary" href="#" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="houses.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
